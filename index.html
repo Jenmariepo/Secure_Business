@@ -12,6 +12,7 @@
   <script src="app.js" defer></script>
   <script src="phases34.js" defer></script>
   <script src="account-modules.js" defer></script>
+  <script src="dashboard-filters.js" defer></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -77,7 +78,7 @@
       <div class="container-fluid content-wrap" id="dashboard">
         <section class="page-heading">
           <div><p class="eyebrow">VIERNES, 27 DE NOVIEMBRE DE 2026</p><h1>Resumen de seguridad</h1><p class="page-subtitle">Vista general del estado de ciberseguridad de tu organización.</p></div>
-          <span class="period-chip">Últimos 30 días <span aria-hidden="true">⌄</span></span>
+          <div class="dashboard-filter-controls" aria-label="Filtros del resumen ejecutivo"><label><span>Período</span><select id="dashboard-period"><option value="1">Últimas 24 horas</option><option value="7">Últimos 7 días</option><option value="30" selected>Últimos 30 días</option><option value="90">Últimos 90 días</option></select></label><label><span>Categoría de alertas</span><select id="dashboard-category"><option value="">Todas las categorías</option><option>Incidente</option><option>Vulnerabilidad</option><option>Activo</option><option>Riesgo</option></select></label><small>Los filtros aplican a las alertas recientes de demostración.</small></div>
         </section>
         <section class="row g-3 stats-grid" aria-label="Indicadores de seguridad">
           <div class="col-12 col-sm-6 col-xl-3"><article class="stat-card h-100"><div class="stat-top"><span>Incidentes activos</span><span class="stat-icon tone-coral"><svg class="icon"><use href="#i-alert"/></svg></span></div><div class="stat-value">12</div><div class="stat-meta"><span class="trend trend-good">↓ 8.2%</span> respecto al mes anterior</div></article></div>
@@ -105,9 +106,10 @@
           <div class="col-12 col-xl-4"><article class="surface-card alerts-card h-100">
             <div class="section-heading"><div><h2>Alertas recientes</h2><p>Elementos para revisar</p></div><span class="alert-counter">3</span></div>
             <div class="alert-list">
-              <article class="alert-item"><span class="alert-symbol alert-critical"><svg class="icon"><use href="#i-alert"/></svg></span><div class="alert-copy"><strong>Incidente crítico pendiente</strong><p>Intento de acceso no autorizado</p><small>Hace 18 min · Incidente</small></div><span class="alert-severity severity-critical">Crítica</span></article>
-              <article class="alert-item"><span class="alert-symbol alert-warning"><svg class="icon"><use href="#i-bug"/></svg></span><div class="alert-copy"><strong>Vulnerabilidad por corregir</strong><p>OpenSSL desactualizado · Servidor</p><small>Hace 2 h · Vulnerabilidad</small></div><span class="alert-severity severity-high">Alta</span></article>
-              <article class="alert-item"><span class="alert-symbol alert-info"><svg class="icon"><use href="#i-box"/></svg></span><div class="alert-copy"><strong>Revisión de activo próxima</strong><p>Portátil de Finanzas 04</p><small>Hoy · Activo</small></div><span class="alert-severity severity-medium">Media</span></article>
+              <article class="alert-item" data-dashboard-alert data-category="Incidente" data-days="0"><span class="alert-symbol alert-critical"><svg class="icon"><use href="#i-alert"/></svg></span><div class="alert-copy"><strong>Incidente crítico pendiente</strong><p>Intento de acceso no autorizado</p><small>Hace 18 min · Incidente</small></div><span class="alert-severity severity-critical">Crítica</span></article>
+              <article class="alert-item" data-dashboard-alert data-category="Vulnerabilidad" data-days="1"><span class="alert-symbol alert-warning"><svg class="icon"><use href="#i-bug"/></svg></span><div class="alert-copy"><strong>Vulnerabilidad por corregir</strong><p>OpenSSL desactualizado · Servidor</p><small>Hace 2 h · Vulnerabilidad</small></div><span class="alert-severity severity-high">Alta</span></article>
+              <article class="alert-item" data-dashboard-alert data-category="Activo" data-days="2"><span class="alert-symbol alert-info"><svg class="icon"><use href="#i-box"/></svg></span><div class="alert-copy"><strong>Revisión de activo próxima</strong><p>Portátil de Finanzas 04</p><small>Hoy · Activo</small></div><span class="alert-severity severity-medium">Media</span></article>
+              <article class="alert-item" data-dashboard-alert data-category="Riesgo" data-days="3"><span class="alert-symbol alert-warning"><svg class="icon"><use href="#i-chart"/></svg></span><div class="alert-copy"><strong>Riesgo de continuidad requiere seguimiento</strong><p>Validar medidas preventivas del servicio principal</p><small>24 nov. · Riesgo</small></div><span class="alert-severity severity-high">Alta</span></article>
             </div>
             <div class="alert-footnote"><svg class="icon"><use href="#i-check"/></svg> Resumen visual con información ficticia</div>
           </article></div>
