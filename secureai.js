@@ -69,9 +69,30 @@
       alertTitle = "Seguimiento de continuidad";
     }
 
-    const recs = recommendations.map((text, index) => '<li><span>' + String(index + 1).padStart(2, "0") + '</span>' + esc(text) + '</li>').join("");
+    return { title: alertTitle, severity, category, finding, recommendations };
+  }
+
+  function formatReply(payload) {
+    const data = payload && typeof payload === "object" ? payload : {};
+    const category = String(data.category || "Seguridad");
+    const title = String(data.title || "Revisión inicial de seguridad");
+    const finding = String(data.finding || "Valida el contexto y la evidencia disponible antes de tomar una decisión.");
+    const severity = String(data.severity || "Prioridad media");
+    const recommendations = Array.isArray(data.recommendations) ? data.recommendations.slice(0, 5).map(String) : [];
+    const recs = (recommendations.length ? recommendations : ["Identifica el activo y el responsable", "Reúne evidencia verificable", "Registra el resultado en el módulo correspondiente"]).map((text, index) => '<li><span>' + String(index + 1).padStart(2, "0") + '</span>' + esc(text) + '</li>').join("");
     const html = '<div class="secureai-answer-intro"><span class="secureai-answer-label">Análisis simulado · ' + esc(category) + '</span><h3>' + esc(title) + '</h3><p>' + esc(finding) + '</p></div><div class="secureai-answer-recommendations"><strong>Próximos pasos sugeridos</strong><ol>' + recs + '</ol></div><div class="secureai-answer-disclaimer">Recomendación automatizada de demostración. Verifica los hallazgos antes de tomar decisiones.</div>';
-    return { html, title: alertTitle, severity, category, finding };
+    return { html, title, severity, category, finding };
+  }
+
+  // Punto de integración deliberadamente independiente de rutas: Jen definirá el contrato REST.
+  // Un adaptador futuro puede exponer analyze({ query }) y devolver campos estructurados.
+  async function analyzeQuery(query) {
+    const adapter = window.SBSecureAIAdapter;
+    if (adapter && typeof adapter.analyze === "function") {
+      try { return formatReply(await adapter.analyze({ query })); }
+      catch { return formatReply({ title: "No se pudo completar el análisis", severity: "Revisión requerida", category: "Estado del servicio", finding: "El adaptador de SecureAI no respondió. Revisa el estado del servicio y vuelve a intentarlo.", recommendations: ["Intenta nuevamente más tarde", "Consulta al responsable del servicio"] }); }
+    }
+    return formatReply(replyFor(query));
   }
 
   function scrollChat() {
@@ -79,11 +100,11 @@
     if (scroller) scroller.scrollTop = scroller.scrollHeight;
   }
 
-  function sendQuery(raw) {
+  async function sendQuery(raw) {
     const query = String(raw || "").trim();
     if (!query || location.hash.slice(1) !== "secureai") return;
     const now = new Intl.DateTimeFormat("es-DO", { hour: "2-digit", minute: "2-digit" }).format(new Date());
-    const reply = replyFor(query);
+    const reply = await analyzeQuery(query);
     session.messages.push({ role: "user", text: query, time: now });
     session.messages.push({ role: "assistant", html: reply.html, time: now });
     const category = reply.category;
@@ -120,7 +141,7 @@
   function loadHistory(id) {
     const item = session.history.find(entry => entry.id === id);
     if (!item) return;
-    const response = replyFor(item.query);
+    const response = formatReply(replyFor(item.query));
     session.messages = [initialMessages[0], initialMessages[1], { role: "user", text: item.query, time: item.time }, { role: "assistant", html: response.html, time: item.time }];
     const messages = document.getElementById("secureai-messages");
     if (messages) messages.innerHTML = session.messages.map(messageMarkup).join("");
