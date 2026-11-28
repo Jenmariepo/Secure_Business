@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const people=["Nash Méndez","Laura Méndez","Carlos Ruiz","Ana Torres","Luis Ramírez","Marta Santos"];
+  const people=["Nashla Fernandez","Laura Méndez","Carlos Ruiz","Ana Torres","Luis Ramírez","Marta Santos"];
   const severity=["Crítica","Alta","Media","Baja"];
   const vulStatus=["Abierta","En remediación","Resuelta"];
   const categories=["Confidencialidad","Integridad","Disponibilidad","Continuidad","Activos","Vulnerabilidades","Cumplimiento","Otro"];
@@ -9,13 +9,13 @@
     vulnerabilities:[
       {id:"VUL-2026-008",title:"Biblioteca OpenSSL desactualizada",cve:"CVE-2025-15467",asset:"AST-001",severity:"Crítica",status:"Abierta",owner:"Luis Ramírez",date:"Hoy, 08:20",description:"La versión instalada de OpenSSL requiere una actualización de seguridad.",recommendation:"Actualizar el paquete a la última versión estable y validar los servicios dependientes."},
       {id:"VUL-2026-007",title:"Parche de sistema operativo pendiente",cve:"CVE-2025-22119",asset:"AST-003",severity:"Alta",status:"En remediación",owner:"Marta Santos",date:"Ayer, 15:10",description:"El firewall requiere instalar una actualización recomendada por el fabricante.",recommendation:"Aplicar el parche en ventana de mantenimiento y revisar las reglas de acceso."},
-      {id:"VUL-2026-006",title:"Cifrado débil en servicio interno",cve:"Sin CVE asignado",asset:"AST-004",severity:"Alta",status:"Abierta",owner:"Nash Méndez",date:"25 nov. 2026",description:"Un servicio interno permite una configuración de cifrado que debe endurecerse.",recommendation:"Deshabilitar suites heredadas y comprobar la compatibilidad de clientes."},
+      {id:"VUL-2026-006",title:"Cifrado débil en servicio interno",cve:"Sin CVE asignado",asset:"AST-004",severity:"Alta",status:"Abierta",owner:"Nashla Fernandez",date:"25 nov. 2026",description:"Un servicio interno permite una configuración de cifrado que debe endurecerse.",recommendation:"Deshabilitar suites heredadas y comprobar la compatibilidad de clientes."},
       {id:"VUL-2026-005",title:"Dependencia web con versión antigua",cve:"CVE-2025-09102",asset:"AST-001",severity:"Media",status:"En remediación",owner:"Luis Ramírez",date:"24 nov. 2026",description:"Una dependencia del servidor de aplicaciones está fuera de soporte recomendado.",recommendation:"Actualizar la dependencia y ejecutar validaciones de regresión."},
       {id:"VUL-2026-004",title:"Configuración de respaldo expuesta",cve:"Sin CVE asignado",asset:"AST-006",severity:"Baja",status:"Resuelta",owner:"Carlos Ruiz",date:"20 nov. 2026",description:"Un recurso de configuración necesitaba limitar su acceso al equipo de infraestructura.",recommendation:"Mantener revisión periódica de permisos y registrar los cambios."}
     ],
     risks:[
       {id:"RSK-2026-011",title:"Interrupción del servicio principal",category:"Disponibilidad",p:4,i:5,owner:"Luis Ramírez",asset:"AST-001",treatment:"Mitigar",measures:"Probar restauración de respaldos y documentar el procedimiento de recuperación."},
-      {id:"RSK-2026-010",title:"Acceso indebido a información financiera",category:"Confidencialidad",p:3,i:5,owner:"Nash Méndez",asset:"AST-002",treatment:"Mitigar",measures:"Revisar permisos, reforzar autenticación y realizar revisiones periódicas de acceso."},
+      {id:"RSK-2026-010",title:"Acceso indebido a información financiera",category:"Confidencialidad",p:3,i:5,owner:"Nashla Fernandez",asset:"AST-002",treatment:"Mitigar",measures:"Revisar permisos, reforzar autenticación y realizar revisiones periódicas de acceso."},
       {id:"RSK-2026-009",title:"Fallo de equipo perimetral",category:"Continuidad",p:3,i:4,owner:"Marta Santos",asset:"AST-003",treatment:"Reducir",measures:"Mantener firmware al día y validar la configuración de redundancia."},
       {id:"RSK-2026-008",title:"Pérdida de dispositivo corporativo",category:"Activos",p:2,i:3,owner:"Ana Torres",asset:"AST-005",treatment:"Aceptar",measures:"Verificar cifrado de disco e inventario de dispositivos asignados."},
       {id:"RSK-2026-007",title:"Demora en aplicación de parches",category:"Vulnerabilidades",p:4,i:3,owner:"Carlos Ruiz",asset:"AST-004",treatment:"Mitigar",measures:"Definir calendario de mantenimiento y priorizar activos críticos."}
@@ -28,12 +28,12 @@
       {id:"ALT-2026-027",title:"Riesgo de continuidad requiere seguimiento",category:"Riesgo",severity:"Alta",status:"En revisión",date:"24 nov. 2026",description:"La disponibilidad del servicio principal requiere validar medidas preventivas.",ref:"RSK-2026-011"}
     ],
     audit:[
-      {id:"AUD-2026-112",user:"Nash Méndez",action:"Actualizó seguimiento de incidente",target:"INC-2026-048 · Intento de acceso no autorizado",date:"27 nov. 2026 · 09:42",detail:"Se agregó una nota de seguimiento y se confirmó la asignación del caso."},
+      {id:"AUD-2026-112",user:"Nashla Fernandez",action:"Actualizó seguimiento de incidente",target:"INC-2026-048 · Intento de acceso no autorizado",date:"27 nov. 2026 · 09:42",detail:"Se agregó una nota de seguimiento y se confirmó la asignación del caso."},
       {id:"AUD-2026-111",user:"Luis Ramírez",action:"Consultó inventario de activos",target:"Módulo de activos",date:"27 nov. 2026 · 09:18",detail:"Consulta de registros de inventario durante una revisión operativa."},
       {id:"AUD-2026-110",user:"Ana Torres",action:"Registró alerta de phishing",target:"INC-2026-047 · Correo de phishing reportado",date:"27 nov. 2026 · 08:55",detail:"Se registró una alerta visual de demostración para seguimiento del reporte."},
       {id:"AUD-2026-109",user:"Marta Santos",action:"Revisó activo tecnológico",target:"AST-003 · Firewall perimetral",date:"26 nov. 2026 · 16:04",detail:"Consulta de estado, responsable y criticidad del dispositivo."},
       {id:"AUD-2026-108",user:"Carlos Ruiz",action:"Actualizó vulnerabilidad",target:"VUL-2026-007 · Parche de sistema operativo pendiente",date:"26 nov. 2026 · 14:35",detail:"El estado pasó a remediación y se confirmó el responsable asignado."},
-      {id:"AUD-2026-107",user:"Nash Méndez",action:"Consultó matriz de riesgos",target:"Módulo de riesgos",date:"26 nov. 2026 · 11:22",detail:"Consulta de la matriz visual de evaluación de demostración."}
+      {id:"AUD-2026-107",user:"Nashla Fernandez",action:"Consultó matriz de riesgos",target:"Módulo de riesgos",date:"26 nov. 2026 · 11:22",detail:"Consulta de la matriz visual de evaluación de demostración."}
     ]
   };
   const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
