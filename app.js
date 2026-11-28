@@ -5,13 +5,13 @@
     {id:"AST-001",name:"Servidor de producción",category:"Servidor",owner:"Luis Ramírez",department:"Infraestructura",location:"Centro de datos",serial:"SB-SRV-0118",status:"Activo",criticality:"Crítica",reviewDate:"26 nov. 2026",notes:"Servidor principal de aplicaciones empresariales."},
     {id:"AST-002",name:"Portátil — Finanzas 04",category:"Portátil",owner:"Carlos Ruiz",department:"Finanzas",location:"Oficina principal",serial:"SB-LT-2044",status:"Activo",criticality:"Alta",reviewDate:"20 nov. 2026",notes:"Equipo asignado al departamento de Finanzas."},
     {id:"AST-003",name:"Firewall perimetral",category:"Red",owner:"Marta Santos",department:"Infraestructura",location:"Centro de datos",serial:"SB-NW-3302",status:"Activo",criticality:"Crítica",reviewDate:"18 nov. 2026",notes:"Dispositivo de seguridad perimetral."},
-    {id:"AST-004",name:"BD Clientes principal",category:"Base de datos",owner:"Nash Méndez",department:"Tecnología",location:"Centro de datos",serial:"SB-DB-1007",status:"En mantenimiento",criticality:"Crítica",reviewDate:"14 nov. 2026",notes:"Base de datos de demostración, sin datos reales."},
+    {id:"AST-004",name:"BD Clientes principal",category:"Base de datos",owner:"Nashla Fernandez",department:"Tecnología",location:"Centro de datos",serial:"SB-DB-1007",status:"En mantenimiento",criticality:"Crítica",reviewDate:"14 nov. 2026",notes:"Base de datos de demostración, sin datos reales."},
     {id:"AST-005",name:"Portátil — Marketing 02",category:"Portátil",owner:"Ana Torres",department:"Marketing",location:"Oficina principal",serial:"SB-LT-2091",status:"Activo",criticality:"Media",reviewDate:"12 nov. 2026",notes:"Equipo asignado al departamento de Marketing."},
     {id:"AST-006",name:"Servidor de respaldo",category:"Servidor",owner:"Luis Ramírez",department:"Infraestructura",location:"Centro de datos",serial:"SB-SRV-0120",status:"Retirado",criticality:"Alta",reviewDate:"02 nov. 2026",notes:"Activo retirado para revisión de inventario."}
   ];
   const initialIncidents = [
-    {id:"INC-2026-048",title:"Intento de acceso no autorizado",category:"Acceso no autorizado",severity:"Crítica",priority:"Urgente",status:"Abierto",reporter:"Laura Méndez",assignee:"Nash Méndez",assetId:"AST-001",reportedAt:"Hoy, 09:42",description:"Se detectaron varios intentos de inicio de sesión desde una ubicación inusual.",history:[{when:"Hoy, 09:42",actor:"Laura Méndez",note:"Incidente reportado y pendiente de investigación."}]},
-    {id:"INC-2026-047",title:"Correo de phishing reportado",category:"Phishing",severity:"Alta",priority:"Alta",status:"En investigación",reporter:"Nash Méndez",assignee:"Laura Méndez",assetId:"",reportedAt:"Hoy, 08:16",description:"Un usuario reportó un correo sospechoso que solicita credenciales corporativas.",history:[{when:"Hoy, 08:16",actor:"Nash Méndez",note:"Se recibió el reporte y se asignó para revisión."}]},
+    {id:"INC-2026-048",title:"Intento de acceso no autorizado",category:"Acceso no autorizado",severity:"Crítica",priority:"Urgente",status:"Abierto",reporter:"Laura Méndez",assignee:"Nashla Fernandez",assetId:"AST-001",reportedAt:"Hoy, 09:42",description:"Se detectaron varios intentos de inicio de sesión desde una ubicación inusual.",history:[{when:"Hoy, 09:42",actor:"Laura Méndez",note:"Incidente reportado y pendiente de investigación."}]},
+    {id:"INC-2026-047",title:"Correo de phishing reportado",category:"Phishing",severity:"Alta",priority:"Alta",status:"En investigación",reporter:"Nashla Fernandez",assignee:"Laura Méndez",assetId:"",reportedAt:"Hoy, 08:16",description:"Un usuario reportó un correo sospechoso que solicita credenciales corporativas.",history:[{when:"Hoy, 08:16",actor:"Nashla Fernandez",note:"Se recibió el reporte y se asignó para revisión."}]},
     {id:"INC-2026-046",title:"Equipo con actividad inusual",category:"Actividad sospechosa",severity:"Media",priority:"Normal",status:"En investigación",reporter:"Carlos Ruiz",assignee:"Carlos Ruiz",assetId:"AST-002",reportedAt:"Ayer, 16:30",description:"El equipo registró actividad fuera de su horario habitual.",history:[{when:"Ayer, 16:30",actor:"Carlos Ruiz",note:"Actividad marcada para investigación."}]},
     {id:"INC-2026-045",title:"Pérdida de dispositivo móvil",category:"Pérdida de dispositivo",severity:"Baja",priority:"Normal",status:"Resuelto",reporter:"Ana Torres",assignee:"Ana Torres",assetId:"AST-005",reportedAt:"Ayer, 11:05",description:"Se reportó la pérdida temporal de un dispositivo móvil de la organización.",history:[{when:"Ayer, 11:05",actor:"Ana Torres",note:"Se confirmó la recuperación del dispositivo y se cerró el seguimiento."}]},
     {id:"INC-2026-044",title:"Interrupción breve del servicio",category:"Disponibilidad",severity:"Alta",priority:"Alta",status:"Contenido",reporter:"Luis Ramírez",assignee:"Luis Ramírez",assetId:"AST-003",reportedAt:"24 nov. 2026, 14:20",description:"El servicio presentó una interrupción breve durante una revisión programada.",history:[{when:"24 nov. 2026, 14:20",actor:"Luis Ramírez",note:"Servicio restaurado; se mantiene observación."}]}
@@ -19,13 +19,13 @@
   const initialVulnerabilities = [
     {id:"VUL-2026-008",title:"Biblioteca OpenSSL desactualizada",cve:"CVE-2025-15467",assetId:"AST-001",severity:"Crítica",status:"Abierta",owner:"Luis Ramírez",detectedAt:"Hoy, 08:20",description:"La versión instalada de OpenSSL requiere una actualización de seguridad.",recommendation:"Actualizar el paquete a la última versión estable y validar los servicios dependientes."},
     {id:"VUL-2026-007",title:"Parche de sistema operativo pendiente",cve:"CVE-2025-22119",assetId:"AST-003",severity:"Alta",status:"En remediación",owner:"Marta Santos",detectedAt:"Ayer, 15:10",description:"El firewall requiere instalar una actualización recomendada por el fabricante.",recommendation:"Aplicar el parche en ventana de mantenimiento y revisar las reglas de acceso."},
-    {id:"VUL-2026-006",title:"Cifrado débil en servicio interno",cve:"Sin CVE asignado",assetId:"AST-004",severity:"Alta",status:"Abierta",owner:"Nash Méndez",detectedAt:"25 nov. 2026",description:"Un servicio interno permite una configuración de cifrado que debe endurecerse.",recommendation:"Deshabilitar suites heredadas y comprobar la compatibilidad de clientes."},
+    {id:"VUL-2026-006",title:"Cifrado débil en servicio interno",cve:"Sin CVE asignado",assetId:"AST-004",severity:"Alta",status:"Abierta",owner:"Nashla Fernandez",detectedAt:"25 nov. 2026",description:"Un servicio interno permite una configuración de cifrado que debe endurecerse.",recommendation:"Deshabilitar suites heredadas y comprobar la compatibilidad de clientes."},
     {id:"VUL-2026-005",title:"Dependencia web con versión antigua",cve:"CVE-2025-09102",assetId:"AST-001",severity:"Media",status:"En remediación",owner:"Luis Ramírez",detectedAt:"24 nov. 2026",description:"Una dependencia del servidor de aplicaciones está fuera de soporte recomendado.",recommendation:"Actualizar la dependencia y ejecutar validaciones de regresión."},
     {id:"VUL-2026-004",title:"Configuración de respaldo expuesta",cve:"Sin CVE asignado",assetId:"AST-006",severity:"Baja",status:"Resuelta",owner:"Carlos Ruiz",detectedAt:"20 nov. 2026",description:"Un recurso de configuración necesitaba limitar su acceso al equipo de infraestructura.",recommendation:"Mantener revisión periódica de permisos y registrar los cambios."}
   ];
   const initialRisks = [
     {id:"RSK-2026-011",title:"Interrupción del servicio principal",category:"Disponibilidad",probability:4,impact:5,owner:"Luis Ramírez",assetId:"AST-001",treatment:"Mitigar",measures:"Probar restauración de respaldos y documentar el procedimiento de recuperación."},
-    {id:"RSK-2026-010",title:"Acceso indebido a información financiera",category:"Confidencialidad",probability:3,impact:5,owner:"Nash Méndez",assetId:"AST-002",treatment:"Mitigar",measures:"Revisar permisos, reforzar autenticación y realizar una revisión periódica de accesos."},
+    {id:"RSK-2026-010",title:"Acceso indebido a información financiera",category:"Confidencialidad",probability:3,impact:5,owner:"Nashla Fernandez",assetId:"AST-002",treatment:"Mitigar",measures:"Revisar permisos, reforzar autenticación y realizar una revisión periódica de accesos."},
     {id:"RSK-2026-009",title:"Fallo de equipo perimetral",category:"Continuidad",probability:3,impact:4,owner:"Marta Santos",assetId:"AST-003",treatment:"Reducir",measures:"Mantener firmware al día y validar configuración de redundancia."},
     {id:"RSK-2026-008",title:"Pérdida de dispositivo corporativo",category:"Activos",probability:2,impact:3,owner:"Ana Torres",assetId:"AST-005",treatment:"Aceptar",measures:"Verificar cifrado de disco e inventario de dispositivos asignados."},
     {id:"RSK-2026-007",title:"Demora en aplicación de parches",category:"Vulnerabilidades",probability:4,impact:3,owner:"Carlos Ruiz",assetId:"AST-004",treatment:"Mitigar",measures:"Definir calendario de mantenimiento y priorizar activos críticos."}
@@ -38,12 +38,12 @@
     {id:"ALT-2026-027",title:"Riesgo de continuidad requiere seguimiento",category:"Riesgo",severity:"Alta",status:"En revisión",when:"24 nov. 2026",description:"La disponibilidad del servicio principal requiere validar medidas preventivas.",reference:"RSK-2026-011"}
   ];
   const initialAudit = [
-    {id:"AUD-2026-112",user:"Nash Méndez",action:"Actualizó seguimiento de incidente",target:"INC-2026-048 · Intento de acceso no autorizado",when:"27 nov. 2026 · 09:42",detail:"Se agregó una nota de seguimiento y se confirmó la asignación del caso."},
+    {id:"AUD-2026-112",user:"Nashla Fernandez",action:"Actualizó seguimiento de incidente",target:"INC-2026-048 · Intento de acceso no autorizado",when:"27 nov. 2026 · 09:42",detail:"Se agregó una nota de seguimiento y se confirmó la asignación del caso."},
     {id:"AUD-2026-111",user:"Luis Ramírez",action:"Consultó inventario de activos",target:"Módulo de activos",when:"27 nov. 2026 · 09:18",detail:"Consulta de registros de inventario durante una revisión operativa."},
     {id:"AUD-2026-110",user:"Ana Torres",action:"Registró alerta de phishing",target:"INC-2026-047 · Correo de phishing reportado",when:"27 nov. 2026 · 08:55",detail:"Se registró una alerta visual de demostración para seguimiento del reporte."},
     {id:"AUD-2026-109",user:"Marta Santos",action:"Revisó activo tecnológico",target:"AST-003 · Firewall perimetral",when:"26 nov. 2026 · 16:04",detail:"Consulta de estado, responsable y criticidad del dispositivo."},
     {id:"AUD-2026-108",user:"Carlos Ruiz",action:"Actualizó vulnerabilidad",target:"VUL-2026-007 · Parche de sistema operativo pendiente",when:"26 nov. 2026 · 14:35",detail:"El estado se movió a remediación y se confirmó el responsable asignado."},
-    {id:"AUD-2026-107",user:"Nash Méndez",action:"Consultó matriz de riesgos",target:"Módulo de riesgos",when:"26 nov. 2026 · 11:22",detail:"Consulta de la matriz visual de evaluación de demostración."}
+    {id:"AUD-2026-107",user:"Nashla Fernandez",action:"Consultó matriz de riesgos",target:"Módulo de riesgos",when:"26 nov. 2026 · 11:22",detail:"Consulta de la matriz visual de evaluación de demostración."}
   ];
 
   // Repositorio en memoria para la demostración. Se sustituirá por un adaptador de servicios cuando Jen publique la integración del backend; aquí no se asume ningún endpoint.
@@ -54,8 +54,8 @@
   const sidebar = document.getElementById("sidebar");
   const backdrop = document.getElementById("sidebar-backdrop");
   const menuToggle = document.getElementById("menu-toggle");
-  const pageNames = {dashboard:"Resumen",assets:"Activos",incidents:"Incidentes",vulnerabilities:"Vulnerabilidades",risks:"Riesgos",alerts:"Alertas",audit:"Auditoría",registration:"Registro y licencias",subscriptions:"Suscripciones",terms:"Términos y condiciones"};
-  const people = ["Nash Méndez","Laura Méndez","Carlos Ruiz","Ana Torres","Luis Ramírez","Marta Santos"];
+  const pageNames = {dashboard:"Resumen",assets:"Activos",incidents:"Incidentes",vulnerabilities:"Vulnerabilidades",risks:"Riesgos",alerts:"Alertas",audit:"Auditoría",registration:"Registro y licencias",subscriptions:"Suscripciones",terms:"Términos y condiciones",secureai:"SecureAI"};
+  const people = ["Nashla Fernandez","Laura Méndez","Carlos Ruiz","Ana Torres","Luis Ramírez","Marta Santos"];
   const categories = ["Servidor","Portátil","Red","Base de datos","Software","Otro"];
   const incidentCategories = ["Acceso no autorizado","Malware","Phishing","Actividad sospechosa","Disponibilidad","Pérdida de dispositivo","Otro"];
   const assetStatuses = ["Activo","En mantenimiento","Retirado"];
@@ -246,7 +246,7 @@
       selectField("Prioridad","priority","",priorities,true,false) +
       selectField("Responsable asignado","assignee","",people,true,false) +
       selectField("Activo relacionado","assetId","",state.assets.map(item => item.id + " — " + item.name),false,false) +
-      textField("Persona que reporta","reporter","Nash Méndez",true,false,"Nombre de quien reporta",2) +
+      textField("Persona que reporta","reporter","Nashla Fernandez",true,false,"Nombre de quien reporta",2) +
       textareaField("Descripción","description","",true,true,"Incluye los detalles conocidos y el impacto observado.",10) +
       '</div><div class="form-message" aria-live="polite"></div>' + formActions("Cancelar","Registrar incidente") + '</form>';
   }
@@ -342,7 +342,7 @@
     const values = Object.fromEntries(new FormData(form).entries());
     item.status = values.status;
     item.assignee = values.assignee;
-    item.history.unshift({when:"Ahora",actor:"Nash Méndez",note:values.note.trim() + " · Estado actualizado a " + values.status + "."});
+    item.history.unshift({when:"Ahora",actor:"Nashla Fernandez",note:values.note.trim() + " · Estado actualizado a " + values.status + "."});
     closeDialog();
     renderRoute();
     notify("Seguimiento actualizado en esta sesión.");
@@ -403,6 +403,9 @@
     } else if (["registration","subscriptions","terms"].includes(page) && window.SBAccountModules) {
       moduleView.innerHTML = window.SBAccountModules.render(page);
       window.SBAccountModules.activate(page);
+    } else if (page === "secureai" && window.SBSecureAI) {
+      moduleView.innerHTML = window.SBSecureAI.render();
+      window.SBSecureAI.activate();
     }
     if (page !== "dashboard") window.scrollTo({top:0,behavior:"smooth"});
   }
