@@ -1,0 +1,10 @@
+<?php
+namespace App\Http\Controllers\Api;
+use App\Models\Asset; use Illuminate\Http\Request; use App\Services\AuditService; use App\Services\AlertService;
+class AssetController extends ApiController {
+ public function index(Request $r){$q=$this->scoped(new Asset,$r);foreach(['department_id','type','status'] as $f)if($r->filled($f))$q->where($f,$r->input($f));return $q->latest()->paginate(20);}
+ public function store(Request $r,AuditService $audit,AlertService $alerts,\App\Services\TenantGuard $guard){$data=$r->validate(['department_id'=>'nullable|integer','name'=>'required|string|max:180','type'=>'required|string|max:100','serial_number'=>'nullable|string|max:120','status'=>'required|in:active,inactive,maintenance,retired','technical_details'=>'nullable|array','assigned_to'=>'nullable|integer']);$guard->department($data['department_id']??null,$this->org($r));$guard->user($data['assigned_to']??null,$this->org($r));$data['organization_id']=$this->org($r);$item=Asset::create($data);$audit->record($this->org($r),$r->user()->id,'created','asset', $item->id);return response()->json($item,201);}
+ public function show(Request $r,int $id){return $this->scoped(new Asset,$r)->findOrFail($id);}
+ public function update(Request $r,int $id,AuditService $audit,AlertService $alerts,\App\Services\TenantGuard $guard){$item=$this->scoped(new Asset,$r)->findOrFail($id);$data=$r->validate(['department_id'=>'nullable|integer','name'=>'required|string|max:180','type'=>'required|string|max:100','serial_number'=>'nullable|string|max:120','status'=>'required|in:active,inactive,maintenance,retired','technical_details'=>'nullable|array','assigned_to'=>'nullable|integer']);$guard->department($data['department_id']??$item->department_id,$this->org($r));$guard->user($data['assigned_to']??$item->assigned_to,$this->org($r));$item->update($data);$audit->record($this->org($r),$r->user()->id,'updated','asset',$item->id);return $item;}
+ public function destroy(Request $r,int $id,AuditService $audit){$item=$this->scoped(new Asset,$r)->findOrFail($id);$audit->record($this->org($r),$r->user()->id,'deleted','asset',$item->id);$item->delete();return response()->noContent();}
+}

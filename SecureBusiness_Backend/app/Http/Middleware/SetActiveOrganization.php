@@ -1,0 +1,4 @@
+<?php
+namespace App\Http\Middleware;
+use Closure; use Illuminate\Http\Request; use App\Models\Organization;
+class SetActiveOrganization { public function handle(Request $request, Closure $next) { $user=$request->user(); if($user->hasGlobalRole('superadministrador') && $request->is('api/organizations')) return $next($request); $id=$request->header('X-Organization-ID') ?? $request->input('organization_id'); if(!$id) return response()->json(['message'=>'Debe indicar X-Organization-ID.'],422); $org=Organization::whereKey($id)->where('status','active')->first(); if(!$org) return response()->json(['message'=>'Organización no disponible.'],404); if(!$user->hasGlobalRole('superadministrador') && !$user->organizations()->whereKey($id)->exists()) return response()->json(['message'=>'No pertenece a esta organización.'],403); app()->instance('activeOrganization',$org); $request->attributes->set('activeOrganization',$org); return $next($request); } }

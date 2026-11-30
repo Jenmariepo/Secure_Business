@@ -1,0 +1,9 @@
+<?php
+namespace App\Http\Controllers\Api;
+use Illuminate\Http\Request;use App\Models\{Organization,Incident,Asset,Vulnerability,RiskAssessment,Alert};use App\Exports\SecurityReportExport;use Maatwebsite\Excel\Facades\Excel;use Barryvdh\DomPDF\Facade\Pdf;
+class ReportExportController extends ApiController {
+ private function period(Request $r):array{$d=$r->validate(['from'=>'nullable|date','to'=>'nullable|date|after_or_equal:from']);return [$d['from']??now()->subDays(30)->toDateString(),$d['to']??now()->toDateString()];}
+ private function metrics(int $org,string $from,string $to):array{$q=Incident::where('organization_id',$org)->whereBetween('created_at',[$from.' 00:00:00',$to.' 23:59:59']);return ['Incidentes en período'=>(clone $q)->count(),'Incidentes abiertos'=>(clone $q)->whereNotIn('status',['resolved','closed'])->count(),'Incidentes críticos'=>(clone $q)->where('severity','critical')->count(),'Activos'=>Asset::where('organization_id',$org)->count(),'Vulnerabilidades'=>Vulnerability::where('organization_id',$org)->count(),'Vulnerabilidades pendientes'=>Vulnerability::where('organization_id',$org)->whereIn('status',['open','in_progress'])->count(),'Evaluaciones de riesgo'=>RiskAssessment::where('organization_id',$org)->count(),'Alertas sin leer'=>Alert::where('organization_id',$org)->where('is_read',false)->count()];}
+ public function pdf(Request $r){[$from,$to]=$this->period($r);$org=$r->attributes->get('activeOrganization');$pdf=Pdf::loadView('reports.security',['organization'=>$org,'from'=>$from,'to'=>$to,'metrics'=>$this->metrics($org->id,$from,$to)]);return $pdf->download('securebusiness-security-report.pdf');}
+ public function excel(Request $r){[$from,$to]=$this->period($r);return Excel::download(new SecurityReportExport($this->org($r),$from,$to),'securebusiness-security-report.xlsx');}
+}
