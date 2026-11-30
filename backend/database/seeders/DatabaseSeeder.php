@@ -1,0 +1,11 @@
+<?php
+namespace Database\Seeders;
+use Illuminate\Database\Seeder;use App\Models\{User,Organization,Role,Permission,OrganizationUser};use Illuminate\Support\Facades\Hash;
+class DatabaseSeeder extends Seeder {public function run():void{
+$permissions=['organizations.manage','users.manage','departments.manage','assets.view','assets.manage','incidents.view','incidents.create','incidents.manage','vulnerabilities.view','vulnerabilities.manage','risks.view','risks.manage','alerts.view','alerts.manage','audit.view','reports.view','secureai.use'];foreach($permissions as $p)Permission::firstOrCreate(['name'=>$p],['description'=>'Permiso '.$p]);
+$roleNames=['superadministrador','administrador_empresarial','analista_seguridad','auditor','empleado'];foreach($roleNames as $n)Role::firstOrCreate(['name'=>$n],['description'=>$n,'is_system'=>true]);
+$map=['administrador_empresarial'=>$permissions,'analista_seguridad'=>['assets.view','incidents.view','incidents.create','incidents.manage','vulnerabilities.view','vulnerabilities.manage','risks.view','risks.manage','alerts.view','reports.view','secureai.use'],'auditor'=>['assets.view','incidents.view','vulnerabilities.view','risks.view','alerts.view','audit.view','reports.view'],'empleado'=>['incidents.create','alerts.view']];foreach($map as $role=>$allowed){$r=Role::where('name',$role)->first();$r->permissions()->sync(Permission::whereIn('name',$allowed)->pluck('id'));}
+$admin=User::firstOrCreate(['email'=>'admin@securebusiness.test'],['name'=>'Superadministrador','password'=>Hash::make('ChangeMe-2026!'),'status'=>'active']);
+foreach([['Empresa A - Tecnología','tecnologia'],['Empresa B - Servicios administrativos','servicios'],['Empresa C - Transporte','transporte']] as [$name,$slug]){$o=Organization::firstOrCreate(['name'=>$name],['legal_name'=>$name,'email'=>$slug.'@securebusiness.test','status'=>'active']);$u=User::firstOrCreate(['email'=>'admin.'.$slug.'@securebusiness.test'],['name'=>'Administrador '.$slug,'password'=>Hash::make('ChangeMe-2026!'),'status'=>'active']);OrganizationUser::firstOrCreate(['organization_id'=>$o->id,'user_id'=>$u->id],['role_id'=>Role::where('name','administrador_empresarial')->value('id')]);$o->departments()->firstOrCreate(['name'=>'Tecnología'],['description'=>'Departamento de tecnología']);}
+$this->call(\Database\Seeders\ModularPlatformSeeder::class);
+}}

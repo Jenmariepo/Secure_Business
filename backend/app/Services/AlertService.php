@@ -1,0 +1,4 @@
+<?php
+namespace App\Services;
+use App\Models\Alert; use App\Models\Incident; use App\Models\Vulnerability;
+class AlertService { public function incident(Incident $incident): void { if($incident->severity==='critical') Alert::create(['organization_id'=>$incident->organization_id,'user_id'=>$incident->assigned_to,'title'=>'Incidente crítico','message'=>'El incidente "'.$incident->title.'" requiere atención inmediata.','type'=>'incident','is_read'=>false]); } public function vulnerability(Vulnerability $v): void { if(in_array($v->status,['open','in_progress']) && in_array($v->severity,['critical','high'])) Alert::create(['organization_id'=>$v->organization_id,'user_id'=>$v->assigned_to,'title'=>'Vulnerabilidad pendiente','message'=>'La vulnerabilidad "'.$v->title.'" continúa pendiente.','type'=>'vulnerability','is_read'=>false]); } }
