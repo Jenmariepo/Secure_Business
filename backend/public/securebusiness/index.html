@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101b2d"><title>SecureBusiness · Panel de validación</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/securebusiness/styles.css">
+</head>
+<body>
+  <div id="loginView" class="login-shell">
+    <div class="login-card">
+      <div class="brand-mark">SB</div><p class="eyebrow">PLATAFORMA DE SEGURIDAD EMPRESARIAL</p>
+      <h1>Secure<span>Business</span></h1><p class="muted">Panel de prueba conectado con el backend Laravel.</p>
+      <form id="loginForm" class="form-stack">
+        <label>Correo electrónico<input id="email" type="email" value="admin@securebusiness.test" required autocomplete="username"></label>
+        <label>Contraseña<input id="password" type="password" value="ChangeMe-2026!" required autocomplete="current-password"></label>
+        <button class="btn primary full" type="submit">Iniciar sesión <span>→</span></button>
+      </form>
+      <form id="resetPasswordForm" class="form-stack" hidden>
+        <p class="muted">Elige una contraseña nueva para tu cuenta.</p>
+        <input id="resetEmail" type="email" readonly aria-label="Correo electrónico">
+        <input id="resetToken" type="hidden">
+        <label>Nueva contraseña<input id="resetPassword" type="password" minlength="10" required autocomplete="new-password"></label>
+        <label>Confirmar contraseña<input id="resetPasswordConfirm" type="password" minlength="10" required autocomplete="new-password"></label>
+        <button class="btn primary full" type="submit">Guardar contraseña</button>
+      </form>
+      <button type="button" id="forgotPasswordBtn" class="text-btn">¿Olvidaste tu contraseña?</button>
+      <button type="button" id="registerBtn" class="text-btn">Crear una organización</button>
+      <div id="loginMessage" class="notice" hidden></div>
+      <div class="login-foot">Conexión directa con Laravel API · Sanctum</div>
+    </div>
+    <div class="login-aside"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="aside-content"><span class="pill light">ENTORNO DE PRUEBAS</span><h2>Controla tus activos.<br><em>Gestiona los incidentes.</em></h2><p>Prueba autenticación, permisos, aislamiento por organización y operaciones del backend Laravel.</p><div class="aside-lines"><span>01&nbsp; Activos tecnológicos</span><span>02&nbsp; Incidentes y seguimiento</span><span>03&nbsp; Historial de estados</span></div></div></div>
+  </div>
+
+  <div id="appView" class="app-shell" hidden>
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark small">SB</div><div><b>SecureBusiness</b><small>SECURITY PLATFORM</small></div></div>
+      <div class="side-label">GESTIÓN</div>
+      <button class="nav-item active" data-page="overview"><span>▦</span> Resumen</button>
+      <button class="nav-item" data-page="assets" data-permission="assets.view"><span>▣</span> Activos <i id="assetNavCount">0</i></button>
+      <button class="nav-item" data-page="incidents" data-permission="incidents.view"><span>◈</span> Incidentes <i id="incidentNavCount">0</i></button>
+      <div class="side-label">ANÁLISIS</div>
+      <button class="nav-item" data-page="vulnerabilities" data-permission="vulnerabilities.view"><span>⚠</span> Vulnerabilidades</button>
+      <button class="nav-item" data-page="risks" data-permission="risks.view"><span>◇</span> Riesgos</button>
+      <button class="nav-item" data-page="alerts" data-permission="alerts.view"><span>◉</span> Alertas</button>
+      <button class="nav-item" data-page="reports" data-permission="reports.view"><span>▤</span> Informes</button>
+      <button class="nav-item" data-page="audit" data-permission="audit.view"><span>◷</span> Auditoría</button>
+      <button class="nav-item" data-page="secure-ai" data-permission="secureai.use"><span>✦</span> SecureAI</button>
+      <button class="nav-item" data-page="licenses"><span>▣</span> Licencias</button>
+      <button class="nav-item" data-page="subscription"><span>◷</span> Suscripción</button>
+      <button class="nav-item" data-page="terms"><span>§</span> Términos</button>
+      <div class="side-label" data-admin-nav hidden>ADMINISTRACIÓN</div>
+      <button class="nav-item" data-page="users" data-permission="users.manage"><span>♙</span> Usuarios y roles</button>
+      <button class="nav-item" data-page="departments" data-permission="departments.manage"><span>▦</span> Departamentos</button>
+      <button class="nav-item" data-page="organizations" data-superadmin hidden><span>▣</span> Organizaciones</button>
+      <div class="sidebar-bottom"><div class="connection"><span class="pulse"></span><div><b>API conectada</b><small id="apiHostLabel">Laravel REST</small></div></div><button id="logoutBtn" class="logout">↪ Cerrar sesión</button></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div><p class="eyebrow">SECUREBUSINESS / <span id="crumb">RESUMEN</span></p><h2 id="pageTitle">Resumen general</h2></div><div class="top-actions"><label class="org-select-wrap"><small>ORGANIZACIÓN ACTIVA</small><select id="organizationSelect"></select></label><div class="role-label" id="roleLabel"></div><div class="avatar" id="avatar">SB</div></div></header>
+      <section class="content">
+        <div id="toast" class="toast" hidden></div>
+        <section id="overviewPage" class="page">
+          <div class="welcome-row"><div><h3>Panel de control</h3><p class="muted">Datos obtenidos directamente desde tu backend.</p></div><button class="btn outline" id="refreshAll">↻ Actualizar datos</button></div>
+          <div class="stat-grid"><article class="stat-card"><div class="stat-top"><span>Activos registrados</span><b class="stat-icon blue">▣</b></div><strong id="statAssets">—</strong><small>En la organización activa</small></article><article class="stat-card"><div class="stat-top"><span>Incidentes</span><b class="stat-icon orange">◈</b></div><strong id="statIncidents">—</strong><small>Registros encontrados</small></article><article class="stat-card"><div class="stat-top"><span>Incidentes críticos</span><b class="stat-icon red">!</b></div><strong id="statCritical">—</strong><small>Prioridad crítica</small></article><article class="stat-card"><div class="stat-top"><span>En progreso</span><b class="stat-icon green">◷</b></div><strong id="statProgress">—</strong><small>Incidentes en seguimiento</small></article></div>
+          <div class="overview-grid"><article class="panel"><div class="panel-head"><div><h3>Actividad reciente</h3><p>Últimos incidentes registrados</p></div><button class="text-btn" data-goto="incidents">Ver todos →</button></div><div id="recentIncidents" class="recent-list"><div class="empty">Cargando información…</div></div></article><article class="panel check-panel"><div class="panel-head"><div><h3>Estado de conexión</h3><p>Comprobación de servicios</p></div><span class="live-dot"></span></div><div class="check-row"><span>Autenticación</span><b id="checkAuth" class="check-wait">Pendiente</b></div><div class="check-row"><span>Organización activa</span><b id="checkOrg" class="check-wait">Pendiente</b></div><div class="check-row"><span>API de activos</span><b id="checkAssets" class="check-wait">Pendiente</b></div><div class="check-row"><span>API de incidentes</span><b id="checkIncidents" class="check-wait">Pendiente</b></div><p class="small-note">Los errores HTTP se mostrarán aquí y en las notificaciones.</p></article></div>
+          <div class="hint-box"><span>ⓘ</span><div><b>Monitorización de activos</b><p>El estado en vivo aparece en Activos cuando el agente Windows está ejecutándose. La detección usa señales de CPU, memoria, disco y conexión.</p></div></div>
+        </section>
+        <section id="assetsPage" class="page" hidden><div class="section-toolbar"><div><h3>Activos tecnológicos</h3><p class="muted">Consulta, registra y actualiza los activos de la organización.</p></div><a class="btn outline" href="/securebusiness/securebusiness-monitor.ps1" download>Descargar agente Windows</a><button class="btn primary" id="newAssetBtn">＋ Nuevo activo</button></div><div class="filterbar"><div class="searchbox">⌕ <input id="assetSearch" placeholder="Buscar por nombre o número de serie…"></div><select id="assetStatusFilter"><option value="">Todos los estados</option><option value="active">Activo</option><option value="inactive">Inactivo</option><option value="maintenance">Mantenimiento</option><option value="retired">Retirado</option></select></div><div class="table-panel"><div class="table-scroll"><table><thead><tr><th>ACTIVO</th><th>TIPO</th><th>N.º SERIE</th><th>RESPONSABLE</th><th>ESTADO</th><th></th></tr></thead><tbody id="assetsTable"><tr><td colspan="6" class="empty">Cargando…</td></tr></tbody></table></div><div class="table-foot" id="assetsFoot">—</div></div></section>
+        <section id="incidentsPage" class="page" hidden><div class="section-toolbar"><div><h3>Gestión de incidentes</h3><p class="muted">Registra eventos, asigna responsables y conserva el seguimiento.</p></div><button class="btn primary" id="newIncidentBtn">＋ Nuevo incidente</button></div><div class="filterbar"><div class="searchbox">⌕ <input id="incidentSearch" placeholder="Buscar incidente…"></div><select id="incidentStatusFilter"><option value="">Todos los estados</option><option value="open">Abierto</option><option value="in_progress">En progreso</option><option value="contained">Contenido</option><option value="resolved">Resuelto</option><option value="closed">Cerrado</option></select><select id="incidentSeverityFilter"><option value="">Todas las gravedades</option><option value="low">Baja</option><option value="medium">Media</option><option value="high">Alta</option><option value="critical">Crítica</option></select><input id="incidentCategoryFilter" placeholder="Filtrar categoría"><label class="date-filter">Desde <input id="incidentFrom" type="date"></label><label class="date-filter">Hasta <input id="incidentTo" type="date"></label></div><div class="table-panel"><div class="table-scroll"><table><thead><tr><th>INCIDENTE</th><th>CATEGORÍA</th><th>GRAVEDAD</th><th>RESPONSABLE</th><th>ESTADO</th><th>FECHA</th><th></th></tr></thead><tbody id="incidentsTable"><tr><td colspan="7" class="empty">Cargando…</td></tr></tbody></table></div><div class="table-foot" id="incidentsFoot">—</div></div></section>
+      </section>
+    </main>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop" hidden><div class="modal"><div class="modal-head"><div><p class="eyebrow" id="modalEyebrow">GESTIÓN</p><h3 id="modalTitle">Nuevo registro</h3></div><button class="icon-btn" id="closeModal">×</button></div><form id="recordForm"><div id="modalFields" class="modal-fields"></div><div class="modal-actions"><button type="button" class="btn outline" id="cancelModal">Cancelar</button><button type="submit" class="btn primary" id="saveRecord">Guardar registro</button></div></form></div></div>
+  <div id="detailBackdrop" class="modal-backdrop" hidden><div class="modal detail-modal"><div class="modal-head"><div><p class="eyebrow">DETALLE Y SEGUIMIENTO</p><h3 id="detailTitle">Incidente</h3></div><button class="icon-btn" id="closeDetail">×</button></div><div id="detailBody"></div></div></div>
+  <script src="/securebusiness/app.js"></script>
+</body></html>
